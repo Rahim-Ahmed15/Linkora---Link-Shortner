@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linkora — Premium URL Shortener</title>
+    <meta
+      name="description"
+      content="Create smart short links with a premium experience."
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="topbar">
+      <a href="/" class="brand">
+        <span class="brand-mark">↗</span>
+        <span>ByteLink</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#recent">Recent Links</a>
+      </nav>
+    </header>
+
+    <main class="hero-shell">
+      <section class="hero-copy">
+        <p class="eyebrow">BEST URL EXPERIENCE</p>
+        <h1>Turn long links into elegant, trackable shortcuts.</h1>
+        <p class="hero-text">
+          Create branded short URLs in seconds, keep your links polished, and
+          monitor every click with a beautiful dashboard experience.
+        </p>
+        <div class="hero-actions">
+          <a href="#shortener" class="btn btn-primary">Create Link</a>
+          <a href="#recent" class="btn btn-secondary">View Recent</a>
+        </div>
+        <div class="stats-row">
+          <div>
+            <strong id="stats-total">0</strong>
+            <span>Links created</span>
+          </div>
+          <div>
+            <strong id="stats-clicks">0</strong>
+            <span>Total clicks</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-panel" id="shortener">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Shortener</p>
+            <h2>Make it sleek</h2>
+          </div>
+          <div class="chip">Live</div>
+        </div>
+
+        <form id="shortener-form" class="shortener-form">
+          <label>
+            <span>Long URL</span>
+            <input
+              type="url"
+              id="originalUrl"
+              placeholder="https://example.com/your-very-long-link"
+              required
+            />
+          </label>
+
+          <label>
+            <span>Custom alias (optional)</span>
+            <input type="text" id="customAlias" placeholder="vip-link" />
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Shorten Link</button>
+        </form>
+
+        <div id="result-box" class="result-box hidden">
+          <div class="result-top">
+            <p class="eyebrow">Your new link</p>
+            <a id="short-link" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="result-actions">
+            <button id="copy-btn" class="btn btn-secondary">Copy</button>
+            <button id="open-btn" class="btn btn-secondary">Open</button>
+          </div>
+          <img id="qr-code" alt="QR code" class="qr-code" />
+        </div>
+      </section>
+    </main>
+
+    <section class="features-section" id="features">
+      <article class="feature-card">
+        <h3>Lightning fast</h3>
+        <p>Create short links instantly without breaking your flow.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Premium visuals</h3>
+        <p>Looks sharp, feels modern, and gives your brand a luxury touch.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Smart tracking</h3>
+        <p>See how many times your links are clicked and keep improving.</p>
+      </article>
+    </section>
+
+    <section class="recent-section" id="recent">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Recent activity</p>
+          <h2>Freshly shortened links</h2>
+        </div>
+      </div>
+      <div id="recent-links" class="recent-list"></div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
